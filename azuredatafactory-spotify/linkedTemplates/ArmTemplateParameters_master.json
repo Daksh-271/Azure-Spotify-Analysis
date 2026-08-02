@@ -1,0 +1,33 @@
+{
+	"$schema": "https://schema.management.azure.com/schemas/2015-01-01/deploymentParameters.json#",
+	"contentVersion": "1.0.0.0",
+	"parameters": {
+		"factoryName": {
+			"value": "azuredatafactory-spotify"
+		},
+		"AzureDataLakeStorageL1_accountKey": {
+			"value": ""
+		},
+		"AzureSqlDatabaseL1_password": {
+			"value": ""
+		},
+		"AzureDataLakeStorageL1_properties_typeProperties_url": {
+			"value": "https://spotifydl.dfs.core.windows.net/"
+		},
+		"AzureSqlDatabaseL1_properties_typeProperties_server": {
+			"value": "admin-dsp.database.windows.net"
+		},
+		"AzureSqlDatabaseL1_properties_typeProperties_database": {
+			"value": "azuredb_spotify"
+		},
+		"AzureSqlDatabaseL1_properties_typeProperties_userName": {
+			"value": "admin_dsp"
+		},
+		"containerUri": {
+			"value": ""
+		},
+		"containerSasToken": {
+			"value": ""
+		}
+	}
+}
