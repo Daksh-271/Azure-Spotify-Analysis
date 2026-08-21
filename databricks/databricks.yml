@@ -1,0 +1,44 @@
+# This is a Declarative Automation Bundle definition for spotify_dab.
+# See https://docs.databricks.com/dev-tools/bundles/index.html for documentation.
+bundle:
+  name: spotify_dab
+  uuid: a42a2a74-a2e6-4d2d-b953-98719fd34fb8
+
+include:
+  - resources/*.yml
+
+# Variable declarations. These variables are assigned in the dev/prod targets below.
+variables:
+  catalog:
+    description: The catalog to use
+  schema:
+    description: The schema to use
+
+targets:
+  dev:
+    # The default target uses 'mode: development' to create a development copy.
+    # - Deployed resources get prefixed with '[dev my_user_name]'
+    # - Any job schedules and triggers are paused by default.
+    # See also https://docs.databricks.com/dev-tools/bundles/deployment-modes.html.
+    mode: development
+    default: true
+    workspace:
+      host: https://adb-7405616872043621.1.azuredatabricks.net #http://127.0.0.1:7073
+      root_path: /Workspace/Users/pateldaksh271@gmail.com/.bundle/${bundle.name}/${bundle.target}
+    presets:
+      source_linked_deployment: false
+    variables:
+      catalog: databricks_spotify_analysis
+      schema: dev
+  prod:
+    mode: production
+    workspace:
+      host: https://adb-7405616872043621.1.azuredatabricks.net
+      # We explicitly deploy to /Workspace/PROD to make sure we only have a single copy.
+      root_path: /Workspace/PROD/.bundle/${bundle.name}/${bundle.target}
+    variables:
+      catalog: databricks_spotify_analysis
+      schema: prod
+    permissions:
+      - user_name: pateldaksh271@gmail.com
+        level: CAN_MANAGE
