@@ -1,0 +1,15 @@
+# The main pipeline for spotify_dab
+
+resources:
+  pipelines:
+    pipeline_gold_pipeline:
+      name: gold_pipeline
+      catalog: spotify_catalog
+      schema: gold
+      photon: true
+      serverless: true
+      root_path: /Workspace/Users/pateldaksh271@gmail.com/spotify_dab/src/gold/dlt
+      libraries:
+        - glob:
+            include: /Workspace/Users/pateldaksh271@gmail.com/spotify_dab/src/gold/dlt/transformations/**
+      
