@@ -43,12 +43,6 @@ Power BI					| Provides the semantic model, analytical calculations, dashboard, 
 
 ---
 
-**Architecture Diagram**
-
-Add the final architecture diagram screenshot here.
-
----
-
 ## 3. Technology Stack
 Category	        |	Technology		     |	Role
 ------------------------|------------------------------------|-------------------------------------------------
